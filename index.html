@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>La Casa del Café — Coffee Shop | Las Piedras</title>
+    <meta name="description" content="La Casa del Café - Coffee shop artesanal en Las Piedras. Café de especialidad, pastelería y pedidos online. Dirección, horario y contacto." />
+    <meta name="keywords" content="La Casa del Café, cafetería, Las Piedras, café de especialidad, pedidosya, brunch">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      :root{
+        --wood:#3e2721; /* deep wood */
+        --brown:#6B3E26;
+        --gold:#D4AF37;
+        --warm:#F4EDE3;
+        --text:#faF8F4;
+        --card:#5b3f36;
+      }
+      html,body{height:100%;font-family: 'Poppins', system-ui, -apple-system, sans-serif;color:var(--warm);background:linear-gradient(0deg,#2b1d16 0%, #311f17 100%);} 
+      h1,h2,h3{font-family: 'Playfair Display', serif;color:var(--gold);}
+
+      /* Navbar */
+      .navbar{background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));backdrop-filter: blur(4px);}
+      .nav-link{color:var(--warm) !important;font-weight:600}
+      .brand-badge{width:48px;height:48px;background:linear-gradient(135deg,var(--brown),#2d1a14);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--warm);font-weight:700}
+
+      /* HERO */
+      .hero{min-height:62vh;display:flex;align-items:center;background-image:linear-gradient(180deg, rgba(49,31,23,0.5), rgba(49,31,23,0.5)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&s=');background-size:cover;background-position:center;border-radius:12px;padding:3rem}
+      .hero .card{background:linear-gradient(180deg, rgba(255,250,244,0.03), rgba(255,250,244,0.02));box-shadow:0 10px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,215,0,0.06)}
+      .cta-btn{background:var(--gold);color:#2b1d16;border-radius:50px;padding:0.65rem 1.3rem;border:none}
+
+      /* Sections spacing */
+      section{padding:3rem 0}
+
+      /* Menu cards */
+      .menu-item{border-radius:12px;padding:1rem;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));box-shadow:0 6px 18px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.03)}
+      .price{color:var(--gold);font-weight:700}
+
+      /* Gallery */
+      .gallery img{width:100%;height:240px;object-fit:cover;border-radius:10px}
+
+      /* Events */
+      .event-card{border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:rgba(0,0,0,0.25)}
+
+      /* Footer */
+      footer{background:transparent;padding:2rem 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--warm)}
+
+      /* WhatsApp Button */
+      .whatsapp-fab{position:fixed;right:20px;bottom:20px;background:var(--gold);color:#2b1d16;border-radius:50px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,0.6);z-index:999}
+
+      /* Small tweaks */
+      @media(min-width:992px){
+        .hero{min-height:76vh}
+        .hero .card{max-width:680px}
+      }
+
+      /* Simple fade-in */
+      .reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+      .reveal.visible{opacity:1;transform:none}
+
+      /* rating badge */
+      .rating{background:rgba(212,175,55,0.12);color:var(--gold);padding:6px 10px;border-radius:999px;font-weight:700}
+
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <div class="brand-badge">LC</div>
+          <div>
+            <div style="font-weight:700;color:var(--warm)">La Casa del Café</div>
+            <small style="color:rgba(244,237,227,0.7)">Coffee Shop · Las Piedras</small>
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+            <li class="nav-item"><a class="nav-link" href="#eventos">Eventos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container my-5">
+      <!-- HERO -->
+      <section id="inicio" class="hero rounded-3 mb-5">
+        <div class="card p-4 reveal">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h1 class="display-5">La Casa del Café</h1>
+                <p class="lead" style="color:rgba(244,237,227,0.9)">⭐ <span class="rating">5.0</span> <small style="color:rgba(244,237,227,0.7)"> (10 reseñas) · $200–400</small></p>
+                <p class="mb-3" style="color:rgba(244,237,227,0.8)">Coffee shop artesanal en Av. Jose Gervasio Artigas 343 — Las Piedras. Café de especialidad, pastelería y espacio cálido para encontrarte.</p>
+                <div class="d-flex gap-2 mt-3">
+                  <a class="btn cta-btn" href="#menu">Ver Menú</a>
+                  <a class="btn btn-outline-light" href="https://wa.me/59891621734" target="_blank">Reservar por WhatsApp</a>
+                  <a class="btn btn-outline-secondary" href="https://pedidosya.com.uy" target="_blank">Pedir en PedidosYa</a>
+                </div>
+              </div>
+              <div class="text-end d-none d-lg-block">
+                <p class="small text-muted" style="color:rgba(244,237,227,0.6)">Horario</p>
+                <h6 style="color:rgba(244,237,227,0.9)">Cierra ⋅ Abre 10 AM</h6>
+                <p class="mt-3"><a href="tel:+59891621734" style="color:var(--gold);font-weight:700;text-decoration:none">091 621 734</a></p>
+                <div class="mt-2">
+                  <a href="https://www.instagram.com/lacasadelcafe.lp" target="_blank" class="btn btn-sm btn-outline-light me-1">Instagram</a>
+                  <a href="https://www.google.com/maps/place/La+Casa+Del+Caf%C3%A9/@-34.7263836,-56.2082048,17z" target="_blank" class="btn btn-sm btn-outline-light">Ver en Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT / NOSOTROS -->
+      <section id="nosotros" class="reveal">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2>Sobre La Casa del Café</h2>
+            <p class="mb-4" style="color:rgba(244,237,227,0.85)">La Casa del Café es un coffee shop local ubicado en Las Piedras. Ofrecemos café de especialidad, repostería fresca y un ambiente acogedor con detalles en madera y luz cálida. Atendemos con baristas expertos y trabajamos con proveedores locales.</p>
+            <ul style="color:rgba(244,237,227,0.8)">
+              <li>Café de especialidad y tostadores locales.</li>
+              <li>Opciones para llevar y pedidos online (PedidosYa).</li>
+              <li>Espacio ideal para juntadas y pequeños eventos.</li>
+            </ul>
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0">
+            <div class="row g-2">
+              <div class="col-6"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=" class="img-fluid rounded-3 shadow-sm" alt="café"></div>
+              <div class="col-6"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=" class="img-fluid rounded-3 shadow-sm" alt="postre"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section id="menu" class="reveal">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2>Menú</h2>
+          <div><small style="color:rgba(244,237,227,0.7)">Precios en UYU</small></div>
+        </div>
+
+        <div class="row g-3">
+          <!-- Card: Coffee -->
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Espresso" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Espresso Doble</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Granos seleccionados — intensidad media</p>
+                  <div class="price">$200</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Flat White" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Flat White</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Textura sedosa y crema fina</p>
+                  <div class="price">$300</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Croissant" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Croissant Artesanal</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Mantecoso, hojaldrado, hecho localmente</p>
+                  <div class="price">$250</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- More items -->
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Avocado Toast" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Tostada de Palta</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Pan integral, palta, semillas</p>
+                  <div class="price">$350</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1572441710596-3c45e6f1d0da?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Smoothie" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Smoothie de Frutos Rojos</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Natural, sin azúcares añadidos</p>
+                  <div class="price">$240</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="menu-item">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Vegan Cake" width="88" height="88" style="border-radius:8px;object-fit:cover">
+                <div>
+                  <h5 class="mb-1" style="color:var(--warm)">Tarta Vegana</h5>
+                  <p class="mb-1 small" style="color:rgba(244,237,227,0.7)">Opciones sin lácteos</p>
+                  <div class="price">$190</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TESTIMONIOS -->
+      <section class="reveal mt-5">
+        <h2>Reseñas</h2>
+        <div id="reviewsCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="card p-3" style="background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.03)">
+                <div class="card-body">
+                  <p class="mb-2" style="color:rgba(244,237,227,0.9)">"Excelente café y ambiente. La atención es impecable."</p>
+                  <small class="text-muted" style="color:rgba(244,237,227,0.6)">— Cliente (Google)</small>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="card p-3" style="background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.03)">
+                <div class="card-body">
+                  <p class="mb-2" style="color:rgba(244,237,227,0.9)">"Las tartas son riquísimas, y pedir por PedidosYa fue muy cómodo."</p>
+                  <small class="text-muted" style="color:rgba(244,237,227,0.6)">— Martina R., Instagram</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="galeria" class="reveal">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2>Galería</h2>
+          <small style="color:rgba(244,237,227,0.7)">Fotos del local, productos y eventos</small>
+        </div>
+        <div class="row g-3 gallery">
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="fachada"></div>
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="café taza"></div>
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="barista"></div>
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="postre"></div>
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="interior"></div>
+          <div class="col-6 col-md-4"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="clientes"></div>
+        </div>
+      </section>
+
+      <!-- EVENTS -->
+      <section id="eventos" class="reveal">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2>Eventos</h2>
+          <small style="color:rgba(244,237,227,0.7)">Próximas actividades en La Casa del Café</small>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card event-card p-3">
+              <div class="row g-0 align-items-center">
+                <div class="col-4">
+                  <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="musica" class="img-fluid rounded-2">
+                </div>
+                <div class="col-8">
+                  <div class="card-body">
+                    <h5 class="card-title" style="color:var(--gold)">Noche de Jazz</h5>
+                    <p class="card-text small" style="color:rgba(244,237,227,0.7)">Sábado 22 de noviembre — 20:00</p>
+                    <a href="https://wa.me/59891621734" target="_blank" class="btn btn-sm btn-outline-light">Reservar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card event-card p-3">
+              <div class="row g-0 align-items-center">
+                <div class="col-4">
+                  <img src="https://images.unsplash.com/photo-1514512364185-8f8e3f6f6f6c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="taller" class="img-fluid rounded-2">
+                </div>
+                <div class="col-8">
+                  <div class="card-body">
+                    <h5 class="card-title" style="color:var(--gold)">Taller de Latte Art</h5>
+                    <p class="card-text small" style="color:rgba(244,237,227,0.7)">Domingo 30 de noviembre — 11:00</p>
+                    <a href="https://wa.me/59891621734" target="_blank" class="btn btn-sm btn-outline-light">Inscribirme</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contacto" class="reveal">
+        <div class="row">
+          <div class="col-lg-6">
+            <h2>Contacto</h2>
+            <p style="color:rgba(244,237,227,0.85)">¿Tenés una consulta o querés reservar para un evento? Mandanos un mensaje.</p>
+
+            <form id="contactForm" class="row g-3 needs-validation" novalidate>
+              <div class="col-12">
+                <label class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="name" required>
+                <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+                <div class="invalid-feedback">Por favor ingresa un email válido.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Mensaje</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+                <div class="invalid-feedback">Escribí tu consulta.</div>
+              </div>
+              <div class="col-12">
+                <button class="btn cta-btn" type="submit">Enviar mensaje</button>
+                <a class="btn btn-outline-light ms-2" href="https://wa.me/59891621734" target="_blank">Contactar por WhatsApp</a>
+              </div>
+            </form>
+
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0">
+            <h5>Ubicación</h5>
+            <p class="small" style="color:rgba(244,237,227,0.7)">Av. Jose Gervasio Artigas 343, Las Piedras, Departamento de Canelones</p>
+            <div style="width:100%;height:320px;border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.6)">
+              <!-- Google Maps embed -->
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d307.57202135396265!2d-56.2082048!3d-34.7263836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a1d3004e47add9%3A0x10c2eb3f6a093772!2sLa%20Casa%20Del%20Caf%C3%A9!5e0!3m2!1ses-419!2suy!4v1700000000000" width="100%" height="100%" style="border:0;filter:contrast(0.95)brightness(0.9);" allowfullscreen loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <strong>La Casa del Café</strong>
+            <div class="small" style="color:rgba(244,237,227,0.6)">Av. Jose Gervasio Artigas 343 — Las Piedras</div>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <small style="color:rgba(244,237,227,0.6)">© 2025 La Casa del Café — Todos los derechos reservados</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FAB -->
+    <a class="whatsapp-fab d-flex align-items-center gap-2" href="https://wa.me/59891621734" target="_blank" aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+        <path d="M13.601 2.326A7.49 7.49 0 0 0 8.02.5 7.5 7.5 0 0 0 .5 8.02c0 1.32.344 2.6.994 3.728L.5 15l3.414-.984A7.473 7.473 0 0 0 8.02 15.5a7.5 7.5 0 0 0 5.581-13.174zM8.02 14.5c-1.24 0-2.423-.32-3.47-.92l-.247-.13-2.03.586.58-1.978-.14-.25A6.02 6.02 0 0 1 2 8.02c0-3.32 2.698-6.02 6.02-6.02 3.321 0 6.02 2.699 6.02 6.02 0 3.321-2.699 6.02-6.02 6.02z"/>
+        <path d="M11.297 9.053c-.16-.08-.95-.468-1.097-.522-.148-.055-.256-.08-.364.08-.108.16-.422.522-.517.628-.095.108-.19.12-.35.04-.16-.08-.672-.247-1.28-.786-.473-.423-.792-.945-.886-1.104-.095-.16-.01-.246.07-.326.07-.07.16-.19.24-.285.08-.095.108-.16.16-.267.05-.108.02-.2-.01-.28-.03-.08-.364-.88-.498-1.208-.13-.324-.263-.28-.364-.285-.095 0-.205-.01-.314-.01-.108 0-.28.04-.428.19-.148.15-.56.55-.56 1.34 0 .79.574 1.553.654 1.66.08.108 1.13 1.72 2.74 2.413 1.61.693 1.61.462 1.9.434.294-.028 1.007-.41 1.149-.81.14-.403.14-.746.098-.81-.043-.065-.16-.095-.32-.176z"/>
+      </svg>
+      <span style="color:#2b1d16;font-weight:700">Reservar</span>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Simple reveal on scroll
+      const reveals = document.querySelectorAll('.reveal');
+      const onScroll = () =>{
+        for(const el of reveals){
+          const rect = el.getBoundingClientRect();
+          if(rect.top < window.innerHeight - 80){
+            el.classList.add('visible');
+          }
+        }
+      }
+      window.addEventListener('scroll', onScroll);
+      window.addEventListener('load', onScroll);
+
+      // Basic form validation (Bootstrap)
+      (function () {
+        'use strict'
+        const forms = document.querySelectorAll('.needs-validation')
+        Array.from(forms).forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            } else {
+              event.preventDefault();
+              // TODO: integrate with backend or email service
+              alert('Gracias — tu mensaje fue enviado.');
+              form.reset();
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+      })()
+
+    </script>
+  </body>
+</html>
